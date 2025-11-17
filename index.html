@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Chúc Mừng Sinh Nhật — Bánh Kem 2 Tầng</title>
+    <style>
+      :root {
+        --bg1: #fceabb;
+        --bg2: #f8b500;
+        --card: #fff8ff;
+        --pink: #ff69b4;
+        --hotpink: #ff1493;
+        --plate: #f2f2f2;
+        --shadow: rgba(0, 0, 0, 0.18);
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+        background: radial-gradient(
+            circle at 20% 20%,
+            #fff6f9 0%,
+            #fff0f5 10%,
+            #fff0f0 30%,
+            #f9efe0 60%
+          ),
+          linear-gradient(180deg, var(--bg1), var(--bg2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card {
+        width: 460px;
+        max-width: 94%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 245, 250, 0.95)
+        );
+        border-radius: 20px;
+        box-shadow: 0 14px 30px var(--shadow);
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 6px 0 4px;
+        color: var(--hotpink);
+        font-size: 1.9rem;
+      }
+      p.lead {
+        margin: 0 0 18px;
+        color: #333;
+        font-size: 1rem;
+      }
+
+      /* Stage for cake */
+      .stage {
+        position: relative;
+        height: 380px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        pointer-events: none; /* decorations not clickable */
+      }
+
+      /* Plate */
+      .plate {
+        position: absolute;
+        bottom: 18px;
+        width: 80%;
+        height: 40px;
+        background: linear-gradient(180deg, #ffffff, #ededed);
+        border-radius: 50%;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        z-index: 1;
+        transform: translateY(8px);
+      }
+
+      /* Cake container */
+      .cake-wrap {
+        position: relative;
+        z-index: 2;
+        pointer-events: auto;
+      }
+
+      /* Bottom tier */
+      .tier.bottom {
+        width: 360px;
+        height: 140px;
+        background: linear-gradient(180deg, #ff9fcf 0%, #ff7fb3 100%);
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12),
+          inset 0 -6px 12px rgba(0, 0, 0, 0.06);
+        position: relative;
+        margin: 0 auto;
+      }
+
+      /* Top tier */
+      .tier.top {
+        width: 220px;
+        height: 110px;
+        background: linear-gradient(180deg, #ffd9ec 0%, #ffb3d9 100%);
+        border-radius: 16px;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 110px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12),
+          inset 0 -5px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Ribbon between tiers */
+      .ribbon {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 78px;
+        width: 340px;
+        height: 14px;
+        background: linear-gradient(90deg, #ffd6ef, #ff8fc9);
+        border-radius: 10px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Candles group */
+      .candles {
+        position: absolute;
+        top: -26px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        pointer-events: auto;
+      }
+
+      /* Candle */
+      .candle {
+        width: 12px;
+        height: 44px;
+        background: linear-gradient(180deg, #fff7d6, #ffd86b);
+        border-radius: 3px;
+        position: relative;
+        display: inline-flex;
+        align-items: flex-start;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        transform-origin: center bottom;
+      }
+
+      .flame {
+        position: absolute;
+        top: -18px;
+        width: 12px;
+        height: 18px;
+        border-radius: 50% 50% 50% 50%;
+        background: radial-gradient(
+          circle at 40% 30%,
+          #fff3b0 0%,
+          #ffef6a 15%,
+          #ff9900 55%,
+          #ff5c00 85%
+        );
+        filter: drop-shadow(0 2px 3px rgba(255, 120, 30, 0.25));
+        transform-origin: center bottom;
+        animation: flicker 220ms infinite alternate;
+      }
+
+      @keyframes flicker {
+        0% {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1) translateY(-2px);
+          opacity: 0.9;
+        }
+        100% {
+          transform: scale(0.95) translateY(1px);
+          opacity: 0.85;
+        }
+      }
+
+      .flame.extinguished {
+        animation: none;
+        transition: transform 700ms ease, opacity 500ms ease;
+        transform: translateY(18px) scale(0.6) rotate(20deg);
+        opacity: 0;
+      }
+
+      /* Sprinkles on top of tiers */
+      .sprinkle {
+        width: 6px;
+        height: 2.8px;
+        border-radius: 2px;
+        position: absolute;
+        transform: rotate(-20deg);
+      }
+
+      /* small topper decoration */
+      .top-deco {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: -8px;
+        background: linear-gradient(180deg, #fff, #ffe6f3);
+        padding: 6px 12px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: #c51b7a;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Confetti */
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: red;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.95;
+        border-radius: 2px;
+      }
+
+      /* Buttons */
+      .controls {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+      button {
+        border: 0;
+        padding: 10px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        color: white;
+        background: var(--pink);
+        box-shadow: 0 6px 14px rgba(255, 105, 180, 0.2);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      button.secondary {
+        background: #6b9af4;
+      }
+      button:active {
+        transform: translateY(2px);
+      }
+
+      /* Heart overlay (hidden until blow) */
+      .heart-overlay {
+        position: fixed;
+        left: 50%;
+        top: 40%;
+        transform: translate(-50%, -50%) scale(0.6);
+        width: 340px;
+        height: 320px;
+        z-index: 10050;
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .heart-svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.18));
+      }
+
+      .heart-contents {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        transform: translate(-50%, -50%);
+        width: 78%;
+        height: 70%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        pointer-events: none;
+      }
+
+      /* center photo */
+      .photo-center {
+        width: 46%;
+        height: 68%;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+        border: 5px solid rgba(255, 255, 255, 0.85);
+      }
+
+      /* small side photos */
+      .photo-side {
+        width: 22%;
+        height: 36%;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+        border: 4px solid rgba(255, 255, 255, 0.9);
+      }
+
+      /* heart pop animation */
+      .heart-show {
+        animation: heartPop 700ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        pointer-events: auto;
+      }
+      @keyframes heartPop {
+        0% {
+          transform: translate(-50%, -50%) scale(0.6);
+          opacity: 0;
+        }
+        60% {
+          transform: translate(-50%, -50%) scale(1.08);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* fade out */
+      .heart-hide {
+        animation: heartHide 420ms ease forwards;
+      }
+      @keyframes heartHide {
+        to {
+          transform: translate(-50%, -50%) scale(0.8);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      /* Responsive */
+      @media (max-width: 768px) {
+        /* Stage & Cake */
+        .stage {
+          height: 500px;
+        }
+
+        .tier.bottom {
+          width: 260px;
+          height: 100px;
+        }
+
+        .tier.top {
+          width: 140px;
+          height: 80px;
+          bottom: 100px;
+        }
+
+        .ribbon {
+          width: 200px;
+          height: 10px;
+          bottom: 78px;
+        }
+
+        .candles {
+          gap: 6px;
+        }
+        .candle {
+          width: 10px;
+          height: 36px;
+        }
+        .flame {
+          width: 10px;
+          height: 15px;
+          top: -15px;
+        }
+
+        /* Plate */
+        .plate {
+          width: 70%;
+          height: 32px;
+        }
+
+        /* Card */
+        .card {
+          width: 92%;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+        p.lead {
+          font-size: 0.9rem;
+          margin-bottom: 12px;
+        }
+
+        /* Heart overlay */
+        .heart-overlay {
+          width: 500px;
+          height: 350px;
+          top: 42%;
+        }
+        .heart-contents {
+          width: 75%;
+          height: 65%;
+          gap: 6px;
+        }
+        .photo-center {
+          width: 50%;
+          height: 65%;
+        }
+        .photo-side {
+          width: 22%;
+          height: 32%;
+        }
+
+        /* Buttons */
+        .controls {
+          flex-wrap: wrap;
+        }
+        button {
+          padding: 8px 14px;
+          font-size: 0.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" role="application" aria-label="Thiệp chúc mừng sinh nhật">
+      <h1>Chúc Mừng Sinh Nhật!</h1>
+      <p class="lead">Chúc mừng sinh nhật tuổi 22 của Phưn nha :33333</p>
+
+      <div class="stage" aria-hidden="false">
+        <div class="plate" aria-hidden="true"></div>
+
+        <div class="cake-wrap" aria-hidden="false">
+          <div class="top-deco">Happy Day</div>
+
+          <div class="tier top" id="topTier"></div>
+          <div class="ribbon" aria-hidden="true"></div>
+          <div class="tier bottom" id="bottomTier"></div>
+
+          <div class="candles" id="candlesContainer" aria-hidden="false"></div>
+        </div>
+      </div>
+
+      <div class="controls" style="pointer-events: auto">
+        <button id="blowBtn">Thổi Nến 🕯️💨</button>
+        <button id="resetBtn" class="secondary">Đặt Lại</button>
+      </div>
+    </div>
+
+    <!-- Heart overlay: SVG heart + images inside -->
+    <div
+      class="heart-overlay"
+      id="heartOverlay"
+      aria-hidden="true"
+      role="dialog"
+      aria-label="Trái tim và ảnh"
+    >
+      <!-- SVG heart shape as decorative background -->
+      <svg
+        class="heart-svg"
+        viewBox="0 0 200 180"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- soft gradient -->
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff9fcc" />
+            <stop offset="1" stop-color="#ff6aa6" />
+          </linearGradient>
+          <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feBlend in="SourceGraphic" in2="b" />
+          </filter>
+        </defs>
+
+        <!-- Heart path -->
+        <path
+          d="M100 30
+                 C 100 -10, 40 -10, 40 40
+                 C 40 80, 100 118, 100 140
+                 C 100 118, 160 80, 160 40
+                 C 160 -10, 100 -10, 100 30 Z"
+          fill="url(#g1)"
+          filter="url(#softGlow)"
+        />
+
+        <!-- subtle highlight -->
+        <path
+          d="M100 36 C 78 6, 50 10, 50 46 C 50 76, 82 100, 100 116"
+          fill="none"
+          stroke="rgba(255,255,255,0.22)"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- images inside heart (positioned absolutely above the svg) -->
+      <div class="heart-contents" id="heartContents">
+        <!-- Note: replace src attributes below with your actual image URLs -->
+        <img
+          class="photo-side"
+          id="photoLeft"
+          src="nam.jpg"
+          alt="Ảnh bên trái (nhỏ)"
+        />
+        <img
+          class="photo-center"
+          id="photoCenter"
+          src="phuong.jpg"
+          alt="Ảnh chính giữa"
+        />
+        <img
+          class="photo-side"
+          id="photoRight"
+          src="quynh.jpg"
+          alt="Ảnh bên phải (nhỏ)"
+        />
+      </div>
+    </div>
+
+    <script>
+      // Helper to create element with attrs
+      function el(tag, attrs = {}, children = []) {
+        const e = document.createElement(tag);
+        for (const k in attrs) {
+          if (k === "class") e.className = attrs[k];
+          else if (k === "html") e.innerHTML = attrs[k];
+          else e.setAttribute(k, attrs[k]);
+        }
+        children.forEach((ch) => e.appendChild(ch));
+        return e;
+      }
+
+      const candlesContainer = document.getElementById("candlesContainer");
+      const topTier = document.getElementById("topTier");
+      const bottomTier = document.getElementById("bottomTier");
+      const blowBtn = document.getElementById("blowBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const heartOverlay = document.getElementById("heartOverlay");
+
+      // Create N candles across top tier, and some on bottom rim
+      const candleCountTop = 5;
+      const candleCountBottom = 3;
+
+      function createCandle() {
+        const candle = el("div", {
+          class: "candle",
+          role: "img",
+          "aria-label": "nến sinh nhật",
+        });
+        const flame = el("div", { class: "flame" });
+        candle.appendChild(flame);
+        return candle;
+      }
+
+      function layoutCandles() {
+        // Clear
+        candlesContainer.innerHTML = "";
+        // Top tier candles (centered)
+        for (let i = 0; i < candleCountTop; i++) {
+          const candle = createCandle();
+          const offset = (i - (candleCountTop - 1) / 2) * 26;
+          candle.style.transform = `translateY(0px) translateX(${offset}px)`;
+          candlesContainer.appendChild(candle);
+        }
+        // Bottom candles
+        document.querySelectorAll(".bottom-candle").forEach((n) => n.remove());
+        for (let i = 0; i < candleCountBottom; i++) {
+          const candle = createCandle();
+          candle.classList.add("bottom-candle");
+          const pct = 35 + i * 18;
+          candle.style.position = "absolute";
+          candle.style.left = `calc(${pct}% - 6px)`;
+          candle.style.bottom = "34px";
+          candle.style.transform = "translateY(0)";
+          document.querySelector(".cake-wrap").appendChild(candle);
+        }
+      }
+
+      // Sprinkles generator
+      function scatterSprinkles(container, count) {
+        container.querySelectorAll(".sprinkle").forEach((s) => s.remove());
+        const rectW = container.clientWidth || 200;
+        const rectH = container.clientHeight || 100;
+        for (let i = 0; i < count; i++) {
+          const s = el("div", { class: "sprinkle" });
+          const hue = Math.floor(Math.random() * 360);
+          s.style.background = `hsl(${hue} 85% 55%)`;
+          const x = Math.random() * (rectW - 20) + 10;
+          const y = Math.random() * (rectH / 2) + 10;
+          s.style.left = `${x}px`;
+          s.style.top = `${y}px`;
+          s.style.transform = `rotate(${Math.random() * 360 - 180}deg)`;
+          container.appendChild(s);
+        }
+      }
+
+      // Confetti explosion
+      function spawnConfettiBurst(num = 60) {
+        for (let i = 0; i < num; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          c.style.background = `hsl(${Math.random() * 360} 90% 60%)`;
+          const startX = window.innerWidth / 2 + (Math.random() - 0.5) * 200;
+          const startY =
+            window.innerHeight / 2 - 120 + (Math.random() - 0.5) * 60;
+          c.style.left = startX + "px";
+          c.style.top = startY + "px";
+          c.style.opacity = 0.7 + Math.random() * 0.3;
+          document.body.appendChild(c);
+          const dx = (Math.random() - 0.5) * 800;
+          const dy = window.innerHeight * (0.4 + Math.random() * 0.6);
+          const rot = (Math.random() - 0.5) * 720;
+          c.animate(
+            [
+              { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+              {
+                transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`,
+                opacity: 0.6,
+              },
+            ],
+            {
+              duration: 1800 + Math.random() * 1400,
+              easing: "cubic-bezier(.2,.7,.2,1)",
+              iterations: 1,
+            }
+          );
+          setTimeout(() => c.remove(), 3500);
+        }
+      }
+
+      // Show heart overlay with images (center + 2 side)
+      function showHeart() {
+        // make visible and animate
+        heartOverlay.classList.remove("heart-hide");
+        heartOverlay.classList.add("heart-show");
+        heartOverlay.style.pointerEvents = "auto";
+        heartOverlay.setAttribute("aria-hidden", "false");
+
+        // after a timeout, keep it for some seconds then auto-hide (optional)
+        // We'll auto-hide after 6s to be nice. (Still user can press Reset to remove)
+        clearTimeout(heartOverlay._hideTimer);
+        heartOverlay._hideTimer = setTimeout(() => {
+          heartOverlay.classList.remove("heart-show");
+          heartOverlay.classList.add("heart-hide");
+          heartOverlay.setAttribute("aria-hidden", "true");
+          // remove pointer events after animation ends
+          setTimeout(() => {
+            heartOverlay.style.pointerEvents = "none";
+          }, 420);
+        }, 6000);
+      }
+
+      // Remove heart immediately (used by Reset)
+      function hideHeartNow() {
+        clearTimeout(heartOverlay._hideTimer);
+        heartOverlay.classList.remove("heart-show");
+        heartOverlay.classList.add("heart-hide");
+        heartOverlay.setAttribute("aria-hidden", "true");
+        setTimeout(() => {
+          heartOverlay.style.pointerEvents = "none";
+        }, 420);
+      }
+
+      // Blow action: extinguish flames and spawn confetti + show heart
+      function blowOut() {
+        // extinguish visible flames
+        document.querySelectorAll(".flame").forEach((f) => {
+          if (!f.classList.contains("extinguished")) {
+            f.classList.add("extinguished");
+            const ember = document.createElement("div");
+            ember.style.position = "absolute";
+            ember.style.width = "6px";
+            ember.style.height = "6px";
+            ember.style.borderRadius = "50%";
+            ember.style.background = "rgba(255,150,50,0.95)";
+            ember.style.left =
+              f.getBoundingClientRect().left + f.offsetWidth / 2 + "px";
+            ember.style.top =
+              f.getBoundingClientRect().top + f.offsetHeight / 2 + "px";
+            ember.style.zIndex = 9999;
+            document.body.appendChild(ember);
+            ember.animate(
+              [
+                { transform: "translateY(0) scale(1)", opacity: 1 },
+                {
+                  transform: `translateY(${
+                    120 + Math.random() * 160
+                  }px) translateX(${(Math.random() - 0.5) * 60}px) scale(0.6)`,
+                  opacity: 0,
+                },
+              ],
+              { duration: 900 + Math.random() * 600, easing: "ease-in" }
+            );
+            setTimeout(() => ember.remove(), 1700);
+          }
+        });
+
+        // soft puff on cake
+        const cake = document.querySelector(".cake-wrap");
+        cake.animate(
+          [
+            { transform: "translateY(0px)" },
+            { transform: "translateY(-6px)" },
+            { transform: "translateY(0px)" },
+          ],
+          { duration: 380, iterations: 1, easing: "ease-out" }
+        );
+
+        // confetti burst
+        spawnConfettiBurst(80);
+
+        // show heart overlay shortly after for effect
+        setTimeout(() => {
+          showHeart();
+        }, 360); // small delay so it feels like after puff
+      }
+
+      // Reset: relight flames and randomize sprinkles and hide heart
+      function resetScene() {
+        document.querySelectorAll(".confetti").forEach((n) => n.remove());
+        document.querySelectorAll(".flame").forEach((f) => {
+          f.classList.remove("extinguished");
+        });
+        scatterSprinkles(topTier, 28);
+        scatterSprinkles(bottomTier, 38);
+        hideHeartNow();
+      }
+
+      // initial layout
+      layoutCandles();
+      setTimeout(() => {
+        scatterSprinkles(topTier, 28);
+        scatterSprinkles(bottomTier, 38);
+      }, 80);
+
+      // button bindings
+      blowBtn.addEventListener("click", () => {
+        blowOut();
+      });
+      resetBtn.addEventListener("click", () => {
+        resetScene();
+      });
+
+      // Accessibility: allow keyboard 'b' to blow and 'r' to reset
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "b" || e.key === "B") blowOut();
+        if (e.key === "r" || e.key === "R") resetScene();
+      });
+
+      // small visual polish: make candle flames slightly offset randomly
+      document.querySelectorAll(".flame").forEach((f, i) => {
+        f.style.animationDelay = Math.random() * 200 + "ms";
+        f.style.transform = `translateY(0) rotate(${
+          (Math.random() - 0.5) * 8
+        }deg)`;
+      });
+
+      // ensure candles re-position on resize
+      window.addEventListener("resize", () => {
+        scatterSprinkles(topTier, 28);
+        scatterSprinkles(bottomTier, 38);
+      });
+
+      // Optional: if you want to programmatically set the images inside heart,
+      // you can change src attributes here. Replace the URLs with your actual images.
+      // Example (uncomment and change paths if desired):
+      // document.getElementById('photoCenter').src = 'images/my_center.jpg';
+      // document.getElementById('photoLeft').src = 'images/my_left.jpg';
+      // document.getElementById('photoRight').src = 'images/my_right.jpg';
+    </script>
+  </body>
+</html>
